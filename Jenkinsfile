@@ -4,38 +4,40 @@ pipeline {
     stages {
         stage('Stage 1: Checkout') {
             steps {
-                echo 'Stage 1: Checkout - placeholder'
+                echo 'Job A - Stage 1: Checkout'
             }
         }
 
         stage('Stage 2: Build') {
             steps {
-                echo 'Stage 2: Build - placeholder'
+                echo 'Job A - Stage 2: Build'
             }
         }
 
         stage('Stage 3: Test') {
             steps {
-                echo 'Stage 3: Test - placeholder'
+                echo 'Job A - Stage 3: Test'
             }
         }
 
         stage('Stage 4: Deploy') {
             steps {
-                echo 'Stage 4: Deploy - placeholder'
+                echo 'Job A - Stage 4: Deploy'
             }
         }
 
-        stage('Stage 5: Cleanup') {
+        stage('Stage 5: Trigger Job B') {
             steps {
-                echo 'Stage 5: Cleanup - placeholder'
+                echo 'Job A - Stage 5: Triggering Job B...'
+                // Trigger Job B
+                build job: 'Job-B', wait: true
             }
         }
     }
 
     post {
         always {
-            echo 'Pipeline finished!'
+            echo 'Job A pipeline finished!'
         }
     }
 }
